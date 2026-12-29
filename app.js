@@ -1,195 +1,118 @@
 (() => {
-  const S = window.SITE || {};
-  const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const celular = matchMedia("(max-width: 760px)").matches;
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* ── Rolagem que toca o filme ─────────────────────────────────────────── */
-  const cine = document.querySelector(".cine");
-  const canvas = cine && cine.querySelector(".cine-canvas");
-  if (cine && canvas && S.frames && S.frames.total) {
-    const ctx = canvas.getContext("2d");
-    const total = S.frames.total;
-    const padrao = celular ? S.frames.mobile : S.frames.desktop;
-    const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
-    const quadros = new Array(total);
-    const momentos = [...cine.querySelectorAll(".momento")];
-    let alvo = 0, atual = 0, desenhado = -1;
+  // WhatsApp e ano
+  const whats = "https://wa.me/5519920067683?text=" + encodeURIComponent("Olá, tenho uma dúvida sobre a extensão Shopee IA Assistente.");
+  $$("[data-whats]").forEach(a => { a.href = whats; });
+  $$("[data-ano]").forEach(e => { e.textContent = new Date().getFullYear(); });
 
-    const carregar = (i) => {
-      if (quadros[i]) return quadros[i];
-      const img = new Image();
-      img.decoding = "async";
-      img.src = src(i);
-      img.onload = () => { if (Math.round(atual) === i || desenhado === -1) desenhar(i, true); };
-      return (quadros[i] = img);
-    };
+  // menu do celular
+  const botaoMenu = $(".menu-botao"), menu = $("#menu");
+  botaoMenu?.addEventListener("click", () => {
+    const aberto = menu.classList.toggle("aberto");
+    botaoMenu.setAttribute("aria-expanded", aberto);
+  });
+  $$("#menu a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("aberto"); botaoMenu.setAttribute("aria-expanded", false); }));
 
-    // Carrega em passadas (1 a cada 8, depois 1 a cada 4…) para cobrir o filme inteiro cedo
-    carregar(0);
-    if (!reduzir) {
-      const fila = [], vistos = new Set([0]);
-      for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!vistos.has(i)) { vistos.add(i); fila.push(i); }
-      let k = 0;
-      const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
-      lote();
-    }
-
-    const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
-    const maisProximo = (i) => {
-      for (let d = 0; d < total; d++) {
-        if (pronto(i - d)) return i - d;
-        if (pronto(i + d)) return i + d;
-      }
-      return -1;
-    };
-
-    const ajustar = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
-      desenhado = -1;
-      desenhar(Math.round(atual), true);
-    };
-
-    function desenhar(i, forcar) {
-      const j = maisProximo(i);
-      if (j < 0 || (j === desenhado && !forcar)) return;
-      const img = quadros[j];
-      const cw = canvas.width, ch = canvas.height;
-      const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // "cover"
-      const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
-      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
-      desenhado = j;
-      canvas.classList.add("pronto");
-    }
-
-    const progresso = () => {
-      const r = cine.getBoundingClientRect();
-      const curso = cine.offsetHeight - innerHeight;
-      return Math.min(1, Math.max(0, -r.top / (curso || 1)));
-    };
-
-    let ladoAtual = "";
-    const atualizarMomentos = (p) => {
-      let lado = "esquerda";
-      for (const m of momentos) {
-        const de = parseFloat(m.dataset.de || 0), ate = parseFloat(m.dataset.ate || 1);
-        const ativo = p >= de && (p < ate || (ate >= 1 && p >= 1));
-        m.classList.toggle("ativo", ativo);
-        if (ativo) lado = m.dataset.lado || lado;
-      }
-      if (lado !== ladoAtual) { cine.dataset.lado = lado; ladoAtual = lado; }
-    };
-
-    const quadro = () => {
-      alvo = progresso() * (total - 1);
-      atual += (alvo - atual) * 0.18; // suaviza: sensação de filme, não de slide
-      if (Math.abs(alvo - atual) < 0.05) atual = alvo;
-      desenhar(Math.round(atual));
-      atualizarMomentos(atual / (total - 1));
-      requestAnimationFrame(quadro);
-    };
-
-    addEventListener("resize", ajustar);
-    ajustar();
-    if (reduzir) atualizarMomentos(0);
-    else requestAnimationFrame(quadro);
-  }
-
-  /* ── Topo, menu do celular, WhatsApp flutuante ────────────────────────── */
-  const topo = document.querySelector(".topo");
-  const whats = document.querySelector(".whats");
-  const formEl = document.querySelector(".form");
-  let formNaTela = false; // o botão flutuante some para não cobrir o "Enviar"
-  const aoRolar = () => {
-    topo && topo.classList.toggle("rolou", scrollY > 40);
-    whats && whats.classList.toggle("visivel", scrollY > innerHeight * 0.6 && !formNaTela);
+  // chat da live: as respostas entram uma a uma, como na extensão
+  const conversa = [
+    ["ana_compras", "qual o valor?"],
+    ["sua_loja", "@ana_compras aproveita que está saindo por menos de 40 reais", 1],
+    ["lu.decor", "tem tamanho 38?"],
+    ["sua_loja", "@lu.decor ela serve do 34 ao 40", 1],
+    ["venda"],
+    ["bia.santos", "quais cores?"],
+    ["sua_loja", "@bia.santos temos branca, nude e preta", 1],
+    ["maria.r", "quero duas"],
+    ["venda"],
+    ["carla_m", "valor?"],
+    ["sua_loja", "@carla_m aproveita que está saindo por menos de 40 reais", 1],
+    ["aviso"]
+  ];
+  const encerrada = $("[data-encerrada]"), chat = $(".chat"), toque = $("[data-toque]"), assistindo = $("[data-assistindo]");
+  let passo = 0, publico = 48, rodando = false, relogio = null;
+  const mensagem = ([quem, texto, eu]) => {
+    const li = document.createElement("li");
+    if (eu) li.className = "eu";
+    const b = document.createElement("b"); b.textContent = quem;
+    li.append(b, " " + texto);
+    return li;
   };
-  if (formEl) new IntersectionObserver(([e]) => { formNaTela = e.isIntersecting; aoRolar(); }).observe(formEl);
-  addEventListener("scroll", aoRolar, { passive: true });
-  aoRolar();
+  const avancar = () => {
+    const item = conversa[passo++ % conversa.length];
+    if (item[0] === "aviso") {
+      encerrada.classList.add("mostrar");
+      clearInterval(relogio);
+      setTimeout(() => {
+        encerrada.classList.remove("mostrar"); chat.replaceChildren(); publico = 48;
+        if (rodando) relogio = setInterval(avancar, 1700);
+      }, 3200);
+      return;
+    }
+    if (item[0] === "venda") {
+      toque.classList.remove("escondido");
+      setTimeout(() => toque.classList.add("escondido"), 2200);
+      return;
+    }
+    const li = mensagem(item);
+    li.classList.add("entrando");
+    chat.append(li);
+    requestAnimationFrame(() => requestAnimationFrame(() => li.classList.remove("entrando")));
+    while (chat.children.length > 4) chat.firstElementChild.remove();
+    publico += Math.round(Math.random() * 3);
+    if (assistindo) assistindo.textContent = publico;
+  };
+  if (chat && !calmo) {
+    toque.classList.add("escondido");
+    chat.replaceChildren();
+    const palco = $(".palco");
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !rodando) { rodando = true; avancar(); relogio = setInterval(avancar, 1700); }
+      if (!e.isIntersecting && rodando) { rodando = false; clearInterval(relogio); }
+    }).observe(palco);
+  }
 
-  const menu = document.querySelector(".menu");
-  const menuBotao = document.querySelector(".menu-botao");
-  if (menu && menuBotao) {
-    const fechar = () => { menu.classList.remove("aberto"); menuBotao.setAttribute("aria-expanded", "false"); menuBotao.textContent = "Menu"; };
-    menuBotao.addEventListener("click", () => {
-      const abrir = !menu.classList.contains("aberto");
-      menu.classList.toggle("aberto", abrir);
-      menuBotao.setAttribute("aria-expanded", String(abrir));
-      menuBotao.textContent = abrir ? "Fechar" : "Menu";
-      if (abrir) topo.classList.add("rolou");
+  // revelar ao entrar na tela
+  const revelar = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("visivel"); revelar.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -10% 0px" });
+  $$("[data-revelar]").forEach(e => revelar.observe(e));
+
+  // efeitos ligados à rolagem
+  const faixas = $$("[data-faixa]");
+  const linhas = $$("[data-acende]");
+  const itens = $$(".det-item"), imgs = $$("[data-det-img]"), numero = $("[data-det-n]");
+  let ativo = -1, pedido = false;
+
+  const quadro = () => {
+    pedido = false;
+    const h = innerHeight;
+    if (!calmo) faixas.forEach(f => {
+      const r = f.parentElement.getBoundingClientRect();
+      const d = (h - r.top) * 0.35 * Number(f.dataset.faixa);
+      f.style.transform = `translate3d(${d - (f.dataset.faixa === "1" ? f.scrollWidth * 0.3 : 0)}px,0,0)`;
     });
-    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", fechar));
-    addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
-  }
-
-  /* ── Entrada discreta das seções (uma vez) ────────────────────────────── */
-  const alvos = document.querySelectorAll("[data-revelar]");
-  if (reduzir || !("IntersectionObserver" in window)) alvos.forEach((el) => el.classList.add("visto"));
-  else {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
-    }), { rootMargin: "0px 0px -12% 0px" });
-    alvos.forEach((el) => io.observe(el));
-  }
-  document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
-
-  /* ── Links de WhatsApp (botão flutuante e qualquer [data-whats]) ──────── */
-  if (S.whatsapp) {
-    const num = String(S.whatsapp.numero || "").replace(/\D/g, "");
-    const url = `https://wa.me/${num}?text=${encodeURIComponent(S.whatsapp.mensagem || "")}`;
-    document.querySelectorAll("[data-whats]").forEach((a) => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
-  }
-
-  /* ── Formulário → e-mail ──────────────────────────────────────────────── */
-  if (formEl && S.contato) {
-    const status = formEl.querySelector(".form-status");
-    const botao = formEl.querySelector("button[type=submit]");
-    const avisar = (txt, tipo) => { status.textContent = txt; status.className = `form-status campo--inteiro ${tipo || ""}`; };
-
-    formEl.addEventListener("submit", async (ev) => {
-      ev.preventDefault();
-      if (formEl.elements._honey.value) return; // robô
-      let valido = true;
-      formEl.querySelectorAll("[required]").forEach((c) => {
-        const ok = c.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value) : c.value.trim().length > 1;
-        c.closest(".campo").classList.toggle("erro", !ok);
-        c.setAttribute("aria-invalid", String(!ok));
-        if (!ok) valido = false;
-      });
-      if (!valido) return avisar("Confira os campos destacados", "falha");
-
-      const dados = Object.fromEntries(new FormData(formEl));
-      delete dados._honey;
-      const assunto = S.contato.assunto || `Novo contato pelo site ${S.nome || ""}`;
-      let url, corpo;
-      if (S.contato.web3formsChave) {
-        url = "https://api.web3forms.com/submit";
-        corpo = { access_key: S.contato.web3formsChave, subject: assunto, from_name: S.nome, ...dados };
-      } else {
-        url = `https://formsubmit.co/ajax/${encodeURIComponent(S.contato.email)}`;
-        corpo = { _subject: assunto, _template: "table", _captcha: "false", ...dados };
-      }
-
-      botao.disabled = true;
-      avisar("Enviando");
-      try {
-        const r = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(corpo),
-        });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || j.success === false || j.success === "false") throw new Error(j.message || r.status);
-        formEl.reset();
-        avisar(S.contato.sucesso || "Recebemos seu contato", "ok");
-      } catch (e) {
-        console.warn("Falha no envio do formulário:", e);
-        avisar(S.contato.falha || "Não foi possível enviar agora", "falha");
-      } finally {
-        botao.disabled = false;
-      }
+    linhas.forEach(l => {
+      const r = l.getBoundingClientRect();
+      l.classList.toggle("aceso", r.top + r.height / 2 < h * 0.62);
     });
-  }
+    let melhor = 0, distancia = Infinity;
+    itens.forEach((it, i) => {
+      const r = it.getBoundingClientRect();
+      const d = Math.abs(r.top + r.height / 2 - h / 2);
+      if (d < distancia) { distancia = d; melhor = i; }
+    });
+    if (melhor !== ativo && itens.length) {
+      ativo = melhor;
+      itens.forEach((it, i) => it.classList.toggle("ativo", i === ativo));
+      imgs.forEach((im, i) => im.classList.toggle("ativo", i === ativo));
+      if (numero) numero.textContent = ativo + 1;
+    }
+  };
+  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } };
+  addEventListener("scroll", pedir, { passive: true });
+  addEventListener("resize", pedir);
+  quadro();
 })();

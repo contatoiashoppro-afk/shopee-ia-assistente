@@ -4,219 +4,248 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.classList.add("js")</script>
-  <title>Shopee IA Assistente · extensão do Chrome para Shopee Live</title>
-  <meta name="description" content="Extensão do Chrome que responde o chat da sua Shopee Live por palavra-chave, mostra o faturamento ao vivo e encerra a live no horário.">
-  <meta property="og:title" content="Shopee IA Assistente">
-  <meta property="og:description" content="Sua live respondendo sozinha no chat. Extensão do Chrome para Shopee Live.">
-  <meta property="og:image" content="assets/frames/poster.jpg">
-  <meta name="theme-color" content="#0b0908">
+  <title>Shopee IA Assistente · tomou aviso, a live fecha sozinha</title>
+  <meta name="description" content="Extensão do Chrome para Shopee Live: encerra a live sozinha ao receber aviso de violação, responde o chat por palavra-chave, mostra o faturamento ao vivo, toca som de venda e encerra a live no horário. R$ 67 por mês.">
+  <meta property="og:title" content="Shopee IA Assistente · tomou aviso, a live fecha sozinha">
+  <meta property="og:description" content="Extensão do Chrome para Shopee Live. R$ 67 por mês, 7 dias de garantia.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta name="theme-color" content="#0a0807">
   <link rel="icon" href="assets/icone.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/frames/poster.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Albert+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
 <header class="topo">
-  <a href="#inicio" class="marca" aria-label="Shopee IA Assistente, início">
-    <img src="assets/logo.png" alt="Shopee IA Assistente" class="marca-logo" width="105" height="35">
-  </a>
+  <a href="#inicio" class="marca" aria-label="Shopee IA Assistente, início"><img src="assets/logo.png" alt="Shopee IA Assistente" width="132" height="44"></a>
   <nav class="menu" id="menu" aria-label="Seções">
-    <a href="#funcoes">Funções</a>
-    <a href="#comecar">Como começar</a>
+    <a href="#aviso">Aviso</a>
+    <a href="#detalhes">Funções</a>
+    <a href="#preco">Preço</a>
     <a href="#duvidas">Dúvidas</a>
   </nav>
-  <a href="https://pay.cakto.com.br/38me63o_1444850" class="botao botao--topo" data-compra>Assinar a extensão</a>
+  <a class="botao botao--pequeno" href="https://pay.cakto.com.br/38me63o_1444850">Assinar por R$ 67</a>
   <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
 <main>
 
-  <section id="inicio" class="cine" style="--altura: 420svh" aria-label="Abertura">
-    <div class="cine-palco">
-      <img class="cine-poster" src="assets/frames/poster.jpg" alt="" fetchpriority="high">
-      <canvas class="cine-canvas" aria-hidden="true"></canvas>
-      <div class="cine-sombra cine-sombra--topo"></div>
-      <div class="cine-sombra cine-sombra--esquerda"></div>
-      <div class="cine-sombra cine-sombra--direita"></div>
-      <div class="cine-sombra cine-sombra--base"></div>
+  <section id="inicio" class="hero">
+    <div class="hero-texto">
+      <p class="sobre">Extensão do Chrome para Shopee Live</p>
+      <h1>Tomou aviso? <span class="laranja">A live fecha sozinha.</span></h1>
+      <p class="apoio">Chegou aviso de violação, a extensão encerra a transmissão na hora. E ainda responde o chat por você.</p>
+      <div class="acoes">
+        <a class="botao" href="https://pay.cakto.com.br/38me63o_1444850">Assinar por R$ 67 ao mês</a>
+        <a class="botao botao--linha" href="#detalhes">Ver por dentro</a>
+      </div>
+      <p class="confianca">7 dias de garantia · até 2 computadores · suporte no WhatsApp</p>
+    </div>
 
-      <div class="momento momento--primeiro" data-de="0" data-ate="0.3" data-lado="esquerda">
-        <h1>Sua live respondendo sozinha no chat</h1>
-        <p class="apoio">Extensão do Chrome para Shopee Live que responde por palavra-chave enquanto você mostra o produto.</p>
-        <div class="acoes">
-          <a href="https://pay.cakto.com.br/38me63o_1444850" class="botao" data-compra>Assinar a extensão</a>
-          <a href="#funcoes" class="botao botao--secundario">Ver as funções</a>
-        </div>
-        <p class="confianca">Até 2 computadores · Suporte no WhatsApp · 7 dias de garantia</p>
-        <p class="nota-demo">Demonstração com nomes e valores fictícios</p>
+    <div class="palco" aria-label="Demonstração: live com a extensão respondendo o chat">
+      <figure class="lateral">
+        <img src="assets/ui/painel.webp" alt="Lateral da extensão no Chrome com faturamento de R$ 271,30, meta, opção de encerrar ao receber aviso marcada e som de venda ligado" width="800" height="1493">
+      </figure>
+      <div class="celular">
+        <video class="celular-video" src="assets/live.mp4" poster="assets/live.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <div class="celular-topo"><span class="ao-vivo">Ao vivo</span><span class="assistindo"><b data-assistindo>48</b> assistindo</span></div>
+        <div class="encerrada" data-encerrada><p class="encerrada-aviso">Aviso de violação recebido</p><p class="encerrada-titulo">Live encerrada</p><p class="encerrada-sub">pela extensão, na hora</p></div>
+        <ol class="chat" aria-live="off">
+          <li><b>ana_compras</b> qual o valor?</li>
+          <li class="eu"><b>sua_loja</b> @ana_compras aproveita que está saindo por menos de 40 reais</li>
+          <li><b>lu.decor</b> tem tamanho 38?</li>
+          <li class="eu"><b>sua_loja</b> @lu.decor ela serve do 34 ao 40</li>
+        </ol>
       </div>
-      <div class="momento" data-de="0.34" data-ate="0.64" data-lado="esquerda">
-        <p class="destaque">Cada venda aparece na lateral, com som de caixa registradora</p>
-      </div>
-      <div class="momento" data-de="0.68" data-ate="1" data-lado="esquerda">
-        <p class="destaque">E a live encerra sozinha no horário que você marcou</p>
-        <a href="https://pay.cakto.com.br/38me63o_1444850" class="botao" data-compra>Assinar a extensão</a>
-      </div>
+      <p class="toque" data-toque><span class="toque-icone" aria-hidden="true">♪</span><span><b>Nova venda</b> som de caixa tocado</span></p>
+      <p class="nota-demo">Demonstração com nomes e valores fictícios</p>
     </div>
   </section>
 
-  <section id="dor" class="secao" data-secao="dor">
-    <div class="contem">
-      <h2 data-revelar>Quem faz live sozinho conhece essa cena</h2>
-      <ul class="dor" data-revelar>
-        <li><h3>O chat lota de “qual o valor?”</h3><p>E você está com o produto na mão, sem tempo de digitar.</p></li>
-        <li><h3>A venda entra em silêncio</h3><p>Você só fica sabendo quando abre o painel de dados.</p></li>
-        <li><h3>O aviso passa batido</h3><p>Chega uma violação e a live continua no ar.</p></li>
-      </ul>
-    </div>
+  <div class="faixa" aria-hidden="true">
+    <p class="faixa-linha" data-faixa="-1"><span>valor, preço <i>=</i> aproveita que está saindo por menos de 40 reais</span><span>tamanho <i>=</i> ela serve do 34 ao 40</span><span>cor, cores <i>=</i> temos branca, nude e preta</span><span>valor, preço <i>=</i> aproveita que está saindo por menos de 40 reais</span><span>tamanho <i>=</i> ela serve do 34 ao 40</span></p>
+    <p class="faixa-linha faixa-linha--2" data-faixa="1"><span>Respondeu @ana_compras · valor</span><span>Nova venda · som tocado</span><span>Proibiu @perfil_fake · golpe</span><span>Comentário programado publicado</span><span>Respondeu @lu.decor · tamanho</span><span>Nova venda · som tocado</span></p>
+  </div>
+
+  <section class="dor" aria-label="O problema de quem faz live sozinho">
+    <p class="dor-linha" data-acende>O chat pergunta o preço.</p>
+    <p class="dor-linha" data-acende>Você está com o produto na mão.</p>
+    <p class="dor-linha" data-acende>A venda entra e ninguém ouve.</p>
+    <p class="dor-linha dor-linha--fim" data-acende>E o aviso chega sem você ver.</p>
   </section>
 
-  <section id="respostas" class="secao" data-secao="frase" aria-label="Como as respostas funcionam">
-    <div class="contem" data-revelar>
-      <p class="frase-grande">Você escreve uma linha. <span class="tom">A extensão responde quem perguntar, marcando o nome da pessoa.</span></p>
-      <pre class="regras" aria-label="Exemplos de cadastro"><span>valor, preço</span> = aproveita que está saindo por menos de 40 reais
-<span>tamanho</span> = Ela serve do 34 ao 40
-<span>medida</span> = ela tem 2,20 de comprimento por 1,40 de altura</pre>
-      <p>Uma linha por pergunta, com botão de teste antes de ligar.</p>
-    </div>
-  </section>
-
-  <section id="funcoes" class="secao" data-secao="lista">
-    <div class="contem lista-grade">
-      <div class="lista-cabeca" data-revelar>
-        <h2>O que a extensão faz durante a live</h2>
-        <p>Tudo fica na lateral do Chrome, ao lado da transmissão.</p>
-        <a href="https://pay.cakto.com.br/38me63o_1444850" class="link" data-compra>Assinar a extensão</a>
+  <section id="aviso" class="aviso">
+    <div class="aviso-grade">
+      <div class="aviso-texto">
+        <p class="sobre">Encerrar ao receber aviso</p>
+        <h2 data-revelar>Tomou aviso de violação, <span class="laranja">a extensão fecha a live.</span></h2>
+        <p class="aviso-apoio" data-revelar>Sem você precisar estar olhando. Ela acompanha o painel de dados da live e, no primeiro aviso novo, encerra a transmissão de verdade.</p>
+        <ol class="aviso-passos" data-revelar>
+          <li><b>Marque a opção</b> no começo da live.</li>
+          <li><b>Deixe abertas</b> a transmissão e o painel de dados.</li>
+          <li><b>Chegou aviso,</b> a live é encerrada na hora.</li>
+        </ol>
       </div>
-      <div data-revelar>
-        <p class="lista-grupo">No chat</p>
-        <ul class="itens">
-          <li class="item"><div><h3>Respostas automáticas</h3><p>Uma pessoa por vez, sem lotar o chat.</p></div></li>
-          <li class="item"><div><h3>Proibir comentários</h3><p>Quem usar uma palavra da sua lista para de comentar.</p></div></li>
-          <li class="item"><div><h3>Comentários programados</h3><p>Suas chamadas, no intervalo que você escolher.</p></div></li>
-        </ul>
-        <p class="lista-grupo">No painel da live</p>
-        <ul class="itens">
-          <li class="item"><div><h3>Faturamento e meta</h3><p>Valor, vendas e ticket médio sem trocar de aba.</p></div></li>
-          <li class="item"><div><h3>Som de venda</h3><p>Caixa registradora a cada pedido novo.</p></div></li>
-          <li class="item"><div><h3>Encerrar no horário</h3><p>Em 1h, 2h, 4h, 6h, 8h ou nos minutos que quiser.</p></div></li>
-          <li class="item"><div><h3>Encerrar ao receber aviso</h3><p>Chegou aviso de violação, a live fecha na hora.</p></div></li>
-          <li class="item"><div><h3>Cadastros por tipo de live</h3><p>Um arquivo por produto, carregado em segundos.</p></div></li>
-        </ul>
-      </div>
+      <figure class="aviso-print" data-revelar>
+        <img src="assets/ui/aviso.webp" alt="Opção da extensão marcada: Encerrar ao receber novo aviso. Qualquer aviso de violação. Encerra de verdade, mesmo no modo de teste." loading="lazy" width="736" height="235">
+        <figcaption>A opção, como aparece na lateral da extensão</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="comparar" class="secao" data-secao="comparacao">
-    <div class="contem">
-      <h2 data-revelar>Live na mão e live com a extensão</h2>
-      <div class="tabela-rolagem" data-revelar>
-        <table class="tabela">
-          <thead><tr><th scope="col">Situação</th><th scope="col">Na mão</th><th scope="col">Com a extensão</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Pergunta repetida</th><td>Você para e digita</td><td>Responde marcando a pessoa</td></tr>
-            <tr><th scope="row">Venda nova</th><td>Abrir outra aba</td><td>Som de caixa e valor na lateral</td></tr>
-            <tr><th scope="row">Comentário que atrapalha</th><td>Apagar um por um</td><td>Proíbe quem usa palavra da lista</td></tr>
-            <tr><th scope="row">Hora de encerrar</th><td>Olhar o relógio</td><td>Encerra no horário marcado</td></tr>
-            <tr><th scope="row">Aviso de violação</th><td>Perceber depois</td><td>Encerra a live na hora</td></tr>
-          </tbody>
-        </table>
-      </div>
+  <section id="detalhes" class="detalhes">
+    <div class="detalhes-cabeca">
+      <h2>Tudo na lateral do Chrome. <span class="apagado">Olha de perto.</span></h2>
+      <p>Imagens da extensão de verdade, aberta ao lado da transmissão.</p>
     </div>
-  </section>
-
-  <section id="comecar" class="secao" data-secao="passos">
-    <div class="contem">
-      <h2 data-revelar>Do pagamento à primeira live com a extensão</h2>
-      <ol class="passos" data-revelar>
-        <li><h3>Assine na Cakto</h3><p>Acesso liberado no e-mail da compra.</p></li>
-        <li><h3>Instale no Chrome</h3><p>Siga a aula de instalação, de 1 minuto.</p></li>
-        <li><h3>Crie sua senha</h3><p>Um código chega no seu e-mail.</p></li>
-        <li><h3>Cadastre e ligue</h3><p>Escreva as respostas e inicie na live.</p></li>
+    <div class="detalhes-grade">
+      <ol class="det-lista">
+        <li class="det-item" data-det="0">
+          <h3>Respostas por palavra-chave</h3>
+          <p>Uma linha por pergunta: <code>tamanho = ela serve do 34 ao 40</code>. Ela responde marcando o nome de quem perguntou.</p>
+          <img class="det-img-movel" src="assets/ui/respostas.webp" alt="" loading="lazy" width="712" height="1001">
+        </li>
+        <li class="det-item" data-det="1">
+          <h3>Faturamento da live</h3>
+          <p>Valor vendido, pedidos, ticket médio e a barra da sua meta, sem trocar de aba.</p>
+          <img class="det-img-movel" src="assets/ui/faturamento.webp" alt="" loading="lazy" width="736" height="786">
+        </li>
+        <li class="det-item" data-det="2">
+          <h3>Som de caixa a cada pedido</h3>
+          <p>Entrou venda, você escuta na hora, mesmo de costas para a tela.</p>
+          <img class="det-img-movel" src="assets/ui/som.webp" alt="" loading="lazy" width="736" height="218">
+        </li>
+        <li class="det-item" data-det="3">
+          <h3>Moderação do chat</h3>
+          <p>Quem escrever uma palavra da sua lista fica proibido de comentar na live.</p>
+          <img class="det-img-movel" src="assets/ui/status.webp" alt="" loading="lazy" width="736" height="400">
+        </li>
+        <li class="det-item" data-det="4">
+          <h3>Comentários programados</h3>
+          <p>Suas chamadas publicadas sozinhas, em ordem aleatória, no intervalo que você escolher.</p>
+          <img class="det-img-movel" src="assets/ui/comentarios.webp" alt="" loading="lazy" width="736" height="860">
+        </li>
+        <li class="det-item" data-det="5">
+          <h3>Encerrar no horário ou no aviso</h3>
+          <p>Em 1h, 2h, 4h, 6h, 8h ou nos minutos que quiser. E fecha na hora se chegar aviso de violação.</p>
+          <img class="det-img-movel" src="assets/ui/timer.webp" alt="" loading="lazy" width="736" height="624">
+        </li>
+        <li class="det-item" data-det="6">
+          <h3>Tudo registrado</h3>
+          <p>Cada resposta, venda e proibição aparece com horário na atividade.</p>
+          <img class="det-img-movel" src="assets/ui/atividade.webp" alt="" loading="lazy" width="736" height="376">
+        </li>
       </ol>
-      <p class="passos-nota" data-revelar>Sete aulas curtas mostram cada passo.</p>
+      <div class="det-palco" aria-hidden="true">
+        <div class="det-moldura">
+          <img src="assets/ui/respostas.webp" alt="" data-det-img="0" class="ativo">
+          <img src="assets/ui/faturamento.webp" alt="" data-det-img="1" loading="lazy">
+          <img src="assets/ui/som.webp" alt="" data-det-img="2" loading="lazy">
+          <img src="assets/ui/status.webp" alt="" data-det-img="3" loading="lazy">
+          <img src="assets/ui/comentarios.webp" alt="" data-det-img="4" loading="lazy">
+          <img src="assets/ui/timer.webp" alt="" data-det-img="5" loading="lazy">
+          <img src="assets/ui/atividade.webp" alt="" data-det-img="6" loading="lazy">
+        </div>
+        <p class="det-contador"><b data-det-n>1</b> de 7</p>
+      </div>
     </div>
   </section>
 
-  <section id="assinar" class="secao" data-secao="oferta">
-    <div class="contem oferta-grade">
-      <div data-revelar>
-        <h2>Assinatura mensal da extensão</h2>
-        <p>Preço de lançamento. Cancelou, o acesso segue até o fim do mês pago.</p>
+  <section class="versus" aria-label="Comparação">
+    <h2 data-revelar>Live na mão <span class="apagado">ou</span> live com a extensão</h2>
+    <div class="versus-grade" data-revelar>
+      <div class="versus-col">
+        <p class="versus-rotulo">Na mão</p>
+        <ul>
+          <li>Vê o aviso de violação depois</li>
+          <li>Para de mostrar o produto para digitar</li>
+          <li>Abre outra aba para ver se vendeu</li>
+          <li>Apaga comentário chato um por um</li>
+          <li>Fica de olho no relógio</li>
+          
+        </ul>
       </div>
-      <div class="oferta" data-revelar>
-        <p class="preco"><span class="preco-valor">R$ 67</span> <span class="preco-periodo">por mês</span></p>
+      <div class="versus-col versus-col--sim">
+        <p class="versus-rotulo">Com a extensão</p>
+        <ul>
+          <li>Encerra a live na hora do aviso</li>
+          <li>Responde marcando a pessoa</li>
+          <li>Som de caixa e valor na lateral</li>
+          <li>Proíbe quem usa palavra da lista</li>
+          <li>Encerra no horário marcado</li>
+          
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="passos" aria-label="Como começar">
+    <h2 data-revelar>Da compra à live em <span class="laranja">4 passos</span></h2>
+    <ol class="passos-lista">
+      <li data-revelar><span class="passo-n">1</span><h3>Assine</h3><p>O acesso chega no e-mail da compra.</p></li>
+      <li data-revelar><span class="passo-n">2</span><h3>Instale</h3><p>Aula de instalação de 1 minuto.</p></li>
+      <li data-revelar><span class="passo-n">3</span><h3>Crie a senha</h3><p>Com o código que chega no e-mail.</p></li>
+      <li data-revelar><span class="passo-n">4</span><h3>Entre ao vivo</h3><p>Cadastre as respostas e ligue.</p></li>
+    </ol>
+    <p class="passos-nota" data-revelar>Sete aulas curtas mostram cada passo.</p>
+  </section>
+
+  <section id="preco" class="preco" aria-label="Preço">
+    <div class="preco-grade">
+      <div>
+        <p class="preco-sobre">Preço de lançamento</p>
+        <p class="preco-valor"><span class="preco-rs">R$</span>67</p>
+        <p class="preco-mes">por mês, cancele quando quiser</p>
+      </div>
+      <div class="preco-lado">
         <ul class="inclui">
           <li>Todas as funções da extensão</li>
-          <li>Uso em até 2 computadores com a mesma conta</li>
-          <li>Sete aulas em vídeo, da instalação à live</li>
+          <li>Até 2 computadores na mesma conta</li>
+          <li>Sete aulas em vídeo</li>
           <li>Suporte pelo WhatsApp</li>
         </ul>
-        <a href="https://pay.cakto.com.br/38me63o_1444850" class="botao botao--largo" data-compra>Assinar a extensão</a>
-        <p class="garantia"><strong>7 dias de garantia.</strong> Não gostou, peça o reembolso pela Cakto dentro do prazo.</p>
+        <a class="botao botao--preto" href="https://pay.cakto.com.br/38me63o_1444850">Assinar por R$ 67 ao mês</a>
+        <p class="garantia"><b>7 dias de garantia.</b> Não gostou, peça o reembolso pela Cakto dentro do prazo. Cancelou depois, o acesso segue até o fim do mês pago.</p>
       </div>
     </div>
   </section>
 
-  <section id="duvidas" class="secao" data-secao="perguntas">
-    <div class="contem perguntas-grade">
-      <h2 data-revelar>Dúvidas antes de assinar</h2>
-      <div data-revelar>
-        <details class="pergunta"><summary>Funciona no celular?</summary><p>Não. Roda no Google Chrome do computador.</p></details>
-        <details class="pergunta"><summary>Ela responde qualquer pergunta?</summary><p>Só às palavras-chave que você cadastrar.</p></details>
-        <details class="pergunta"><summary>Preciso deixar alguma aba aberta?</summary><p>A transmissão e, para faturamento e som de venda, o painel de dados da live.</p></details>
-        <details class="pergunta"><summary>Posso usar em mais de um computador?</summary><p>Sim, em até 2 ao mesmo tempo com a mesma conta.</p></details>
-        <details class="pergunta"><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso pela Cakto.</p></details>
-        <details class="pergunta"><summary>É um produto da Shopee?</summary><p>Não. É uma ferramenta independente.</p></details>
-      </div>
+  <section id="duvidas" class="duvidas">
+    <h2 data-revelar>Dúvidas</h2>
+    <div class="duvidas-lista" data-revelar>
+      <details><summary>Como ela sabe que tomei aviso?</summary><p>Ela lê o painel de dados da mesma live, que precisa ficar aberto. Apareceu um aviso novo de violação, ela encerra a transmissão.</p></details>
+      <details><summary>Funciona no celular?</summary><p>Não. Roda no Google Chrome do computador, com a live feita pelo navegador.</p></details>
+      <details><summary>Ela responde qualquer pergunta?</summary><p>Responde às palavras-chave que você cadastrar. O resto fica com você.</p></details>
+      <details><summary>Preciso deixar alguma aba aberta?</summary><p>A transmissão e, para faturamento e som de venda, o painel de dados da live.</p></details>
+      <details><summary>Posso usar em mais de um computador?</summary><p>Sim, em até 2 ao mesmo tempo com a mesma conta.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso pela Cakto.</p></details>
+      <details><summary>É um produto da Shopee?</summary><p>Não. É uma ferramenta independente para quem vende na Shopee Live.</p></details>
     </div>
   </section>
 
-  <section id="fim" class="secao" data-secao="fechamento">
-    <div class="contem fechamento">
-      <h2 data-revelar>Entre na próxima live com o chat respondido</h2>
-      <p data-revelar>Instale, cadastre as respostas e entre ao vivo.</p>
-      <div class="acoes" data-revelar>
-        <a href="https://pay.cakto.com.br/38me63o_1444850" class="botao" data-compra>Assinar a extensão</a>
-        <a class="botao botao--secundario" data-whats href="#fim">Tirar dúvida no WhatsApp</a>
-      </div>
+  <section class="final">
+    <h2 data-revelar>Tomou aviso?<br><span class="laranja">Ela fecha a live.</span></h2>
+    <div class="acoes" data-revelar>
+      <a class="botao" href="https://pay.cakto.com.br/38me63o_1444850">Assinar por R$ 67 ao mês</a>
+      <a class="botao botao--linha" data-whats href="#duvidas" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
     </div>
   </section>
 
 </main>
 
 <footer class="rodape">
-  <div class="contem">
-    <img class="rodape-logo" src="assets/logo.png" alt="Shopee IA Assistente" width="420" height="140" loading="lazy">
-    <div class="rodape-grade">
-      <div>
-        <p class="rodape-titulo">Extensão</p>
-        <p><a href="#funcoes">Funções</a></p>
-        <p><a href="#comecar">Como começar</a></p>
-        <p><a href="#duvidas">Dúvidas</a></p>
-      </div>
-      <div>
-        <p class="rodape-titulo">Contato</p>
-        <p><a data-whats href="#fim">Suporte no WhatsApp</a></p>
-        <p><a href="https://pay.cakto.com.br/38me63o_1444850" data-compra>Assinar pela Cakto</a></p>
-      </div>
-      <div class="rodape-aviso">
-        <p class="rodape-titulo">Shopee IA Assistente · por IA Shop Pro</p>
-        <p>Ferramenta independente, não é um produto oficial da Shopee. Shopee é marca de seus respectivos donos.</p>
-        <p>© <span data-ano>2026</span></p>
-      </div>
-    </div>
-  </div>
+  <img src="assets/logo.png" alt="Shopee IA Assistente" width="240" height="80" loading="lazy">
+  <p>Shopee IA Assistente · por IA Shop Pro</p>
+  <p>Ferramenta independente, não é um produto oficial da Shopee. Shopee é marca de seus respectivos donos.</p>
+  <p><a data-whats href="#duvidas" target="_blank" rel="noopener">Suporte no WhatsApp</a> · <a href="https://pay.cakto.com.br/38me63o_1444850">Assinar pela Cakto</a> · © <span data-ano>2026</span></p>
 </footer>
 
-<a class="whats" data-whats target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" href="#fim">
+<a class="whats" data-whats href="#duvidas" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
 </a>
 
-<script src="config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
