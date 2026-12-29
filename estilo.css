@@ -118,13 +118,23 @@ code { font: 500 .92em var(--mono); color: var(--laranja-claro); background: var
 .faixa-linha--2 { font: 600 clamp(16px, 1.6vw, 22px)/1.25 var(--texto); margin-top: 10px; opacity: .8; transform: translateX(-30%); }
 .faixa-linha span::after { content: "/"; margin-left: 56px; opacity: .3; }
 
-/* ── dor: as frases acendem com a rolagem ── */
-.dor { max-width: var(--largura); margin: 0 auto; padding: clamp(110px, 16vw, 220px) var(--margem); }
-.dor-linha { font: 800 clamp(38px, 6.4vw, 108px)/1 var(--display); letter-spacing: -0.04em; color: var(--creme); transition: color .3s; }
-.js .dor-linha { color: #2b231d; }
-.js .dor-linha.aceso { color: var(--creme); }
-.js .dor-linha--fim.aceso { color: var(--laranja); }
-.dor-linha + .dor-linha { margin-top: .18em; }
+/* ── dor: cards que aparecem ao rolar ── */
+.dor { max-width: var(--largura); margin: 0 auto; padding: clamp(90px, 12vw, 160px) var(--margem); }
+.dor-titulo { font-size: clamp(36px, 4.6vw, 72px); max-width: 14ch; margin-bottom: 48px; }
+.dor-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.dor-card { background: var(--preto-2); border: 1px solid var(--linha); border-radius: 22px; padding: 28px 24px 30px; display: flex; flex-direction: column; gap: 10px; }
+.dor-card h3 { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.05; letter-spacing: -0.025em; }
+.dor-card p { color: var(--creme-2); font-size: 15px; line-height: 1.5; }
+.dor-icone { width: 48px; height: 48px; border-radius: 14px; background: var(--preto-3); color: var(--creme-2); display: grid; place-items: center; margin-bottom: 18px; }
+.dor-icone svg { width: 26px; height: 26px; }
+.dor-card--alerta { background: #2a1305; border-color: rgb(255 115 0 / .5); }
+.dor-card--alerta .dor-icone { background: var(--laranja); color: #ffd23f; }
+.dor-card--alerta .dor-icone svg { width: 30px; height: 30px; color: #160900; }
+.dor-card--alerta .dor-icone svg path:first-child { fill: #ffd23f; }
+.dor-card--alerta h3 { color: var(--laranja); }
+.js .dor-cards [data-revelar]:nth-child(2) { transition-delay: .08s; }
+.js .dor-cards [data-revelar]:nth-child(3) { transition-delay: .16s; }
+.js .dor-cards [data-revelar]:nth-child(4) { transition-delay: .24s; }
 
 /* ── aviso: o destaque principal ── */
 .aviso { background: var(--preto-2); border-block: 1px solid var(--linha); padding: clamp(90px, 12vw, 170px) var(--margem); }
@@ -141,7 +151,9 @@ code { font: 500 .92em var(--mono); color: var(--laranja-claro); background: var
 
 /* ── detalhes: vitrine da extensão ── */
 .detalhes { max-width: var(--largura); margin: 0 auto; padding: 0 var(--margem) clamp(80px, 10vw, 140px); }
-.detalhes-cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 40px; border-bottom: 1px solid var(--linha); }
+.detalhes-cabeca { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: clamp(48px, 6vw, 80px) 0; border-block: 1px solid var(--linha); }
+.detalhes { padding-top: clamp(80px, 10vw, 140px); }
+#detalhes, #aviso, #preco, #duvidas { scroll-margin-top: 72px; }
 .detalhes-cabeca h2 { font-size: clamp(40px, 5.4vw, 88px); max-width: 13ch; }
 .detalhes-cabeca p { color: var(--creme-2); max-width: 28ch; }
 .detalhes-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); }
@@ -169,14 +181,18 @@ code { font: 500 .92em var(--mono); color: var(--laranja-claro); background: var
 /* ── comparação ── */
 .versus { max-width: var(--largura); margin: 0 auto; padding: clamp(80px, 10vw, 140px) var(--margem); }
 .versus h2 { font-size: clamp(40px, 5.4vw, 88px); max-width: 16ch; margin-bottom: 56px; }
-.versus-grade { display: grid; grid-template-columns: 1fr 1fr; border-radius: 28px; overflow: hidden; border: 1px solid var(--linha); }
-.versus-col { padding: clamp(28px, 4vw, 56px); }
-.versus-col--sim { background: var(--preto-3); }
-.versus-rotulo { font: 500 14px var(--mono); color: var(--creme-3); margin-bottom: 22px; }
-.versus-col--sim .versus-rotulo { color: var(--laranja); }
-.versus ul { list-style: none; margin: 0; padding: 0; }
-.versus li { font: 600 clamp(19px, 1.7vw, 25px)/1.3 var(--display); letter-spacing: -0.01em; padding: 16px 0; border-top: 1px solid var(--linha); }
-.versus-col:first-child li { color: var(--creme-3); text-decoration: line-through; text-decoration-color: rgb(127 115 105 / .5); }
+.versus-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.versus-card { border-radius: 28px; padding: clamp(28px, 4vw, 52px); background: var(--preto-2); border: 1px solid var(--linha); }
+.versus-card h3 { font-size: clamp(26px, 2.6vw, 40px); margin-bottom: 26px; }
+.versus-card ul { list-style: none; margin: 0; padding: 0; }
+.versus-card li { display: flex; align-items: center; gap: 16px; padding: 15px 0; border-top: 1px solid var(--linha); font: 600 clamp(17px, 1.5vw, 22px)/1.3 var(--display); letter-spacing: -0.01em; }
+.versus-card:not(.versus-card--sim) li { color: var(--creme-2); }
+.versus-card--sim { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+.versus-card--sim li { border-top-color: rgb(22 9 0 / .18); }
+.marca-x, .marca-v { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; }
+.marca-x { background: rgb(238 43 43 / .14); color: #ff4d4d; }
+.marca-v { background: #16a34a; color: #fff; }
+.marca-x svg, .marca-v svg { width: 18px; height: 18px; }
 
 /* ── passos ── */
 .passos { max-width: var(--largura); margin: 0 auto; padding: 0 var(--margem) clamp(90px, 11vw, 160px); }
@@ -234,6 +250,7 @@ code { font: 500 .92em var(--mono); color: var(--laranja-claro); background: var
   .det-img-movel { display: block; margin-top: 26px; width: 100%; height: auto; max-width: 460px; border-radius: 16px; background: var(--laranja); padding: 22px; }
   .preco-grade, .aviso-grade { grid-template-columns: 1fr; }
   .passos-lista { grid-template-columns: 1fr 1fr; row-gap: 48px; }
+  .dor-cards { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 720px) {
   .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--preto); border-bottom: 1px solid var(--linha); padding: 8px var(--margem) 16px; }
@@ -250,6 +267,7 @@ code { font: 500 .92em var(--mono); color: var(--laranja-claro); background: var
   .celular { border-width: 6px; border-radius: 26px; }
   .detalhes-cabeca { flex-direction: column; align-items: flex-start; }
   .versus-grade { grid-template-columns: 1fr; }
+  .dor-cards { grid-template-columns: 1fr; }
   .passos-lista { grid-template-columns: 1fr; }
   .acoes .botao { width: 100%; }
 }

@@ -70,10 +70,13 @@
   </div>
 
   <section class="dor" aria-label="O problema de quem faz live sozinho">
-    <p class="dor-linha" data-acende>O chat pergunta o preço.</p>
-    <p class="dor-linha" data-acende>Você está com o produto na mão.</p>
-    <p class="dor-linha" data-acende>A venda entra e ninguém ouve.</p>
-    <p class="dor-linha dor-linha--fim" data-acende>E o aviso chega sem você ver.</p>
+    <h2 class="dor-titulo" data-revelar>Quem faz live sozinho <span class="apagado">conhece essa cena</span></h2>
+    <ul class="dor-cards">
+      <li class="dor-card" data-revelar><span class="dor-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>O chat pergunta o preço</h3><p>De novo e de novo, enquanto você fala.</p></li>
+      <li class="dor-card" data-revelar><span class="dor-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V6a2 2 0 0 1 4 0v5m0-1V4a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v4a8 8 0 0 1-8 8h-1a7 7 0 0 1-6-3l-2-4a2 2 0 0 1 3-2l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>O produto está na sua mão</h3><p>Sem tempo de parar para digitar.</p></li>
+      <li class="dor-card" data-revelar><span class="dor-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h15l-2 8H8L6 4H3m6 16a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>A venda entra em silêncio</h3><p>Você só descobre quando abre outra aba.</p></li>
+      <li class="dor-card dor-card--alerta" data-revelar><span class="dor-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z" fill="currentColor"/><path d="M12 10v4.5" stroke="#160900" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="#160900"/></svg></span><h3>O aviso chega e você não vê</h3><p>E a live continua no ar depois da violação.</p></li>
+    </ul>
   </section>
 
   <section id="aviso" class="aviso">
@@ -154,29 +157,15 @@
   </section>
 
   <section class="versus" aria-label="Comparação">
-    <h2 data-revelar>Live na mão <span class="apagado">ou</span> live com a extensão</h2>
-    <div class="versus-grade" data-revelar>
-      <div class="versus-col">
-        <p class="versus-rotulo">Na mão</p>
-        <ul>
-          <li>Vê o aviso de violação depois</li>
-          <li>Para de mostrar o produto para digitar</li>
-          <li>Abre outra aba para ver se vendeu</li>
-          <li>Apaga comentário chato um por um</li>
-          <li>Fica de olho no relógio</li>
-          
-        </ul>
+    <h2 data-revelar>Live manual <span class="apagado">ou</span> live com a extensão</h2>
+    <div class="versus-grade">
+      <div class="versus-card" data-revelar>
+        <h3>Live manual</h3>
+        <ul><li><span class="marca-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>Vê o aviso de violação depois</span></li><li><span class="marca-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>Para de mostrar o produto para digitar</span></li><li><span class="marca-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>Abre outra aba para ver se vendeu</span></li><li><span class="marca-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>Apaga comentário chato um por um</span></li><li><span class="marca-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>Fica de olho no relógio</span></li></ul>
       </div>
-      <div class="versus-col versus-col--sim">
-        <p class="versus-rotulo">Com a extensão</p>
-        <ul>
-          <li>Encerra a live na hora do aviso</li>
-          <li>Responde marcando a pessoa</li>
-          <li>Som de caixa e valor na lateral</li>
-          <li>Proíbe quem usa palavra da lista</li>
-          <li>Encerra no horário marcado</li>
-          
-        </ul>
+      <div class="versus-card versus-card--sim" data-revelar>
+        <h3>Live com a extensão</h3>
+        <ul><li><span class="marca-v" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Encerra a live na hora do aviso</span></li><li><span class="marca-v" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Responde marcando a pessoa</span></li><li><span class="marca-v" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Som de caixa e valor na lateral</span></li><li><span class="marca-v" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Proíbe quem usa palavra da lista</span></li><li><span class="marca-v" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Encerra no horário marcado</span></li></ul>
       </div>
     </div>
   </section>

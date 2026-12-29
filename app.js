@@ -82,7 +82,6 @@
 
   // efeitos ligados à rolagem
   const faixas = $$("[data-faixa]");
-  const linhas = $$("[data-acende]");
   const itens = $$(".det-item"), imgs = $$("[data-det-img]"), numero = $("[data-det-n]");
   let ativo = -1, pedido = false;
 
@@ -93,10 +92,6 @@
       const r = f.parentElement.getBoundingClientRect();
       const d = (h - r.top) * 0.35 * Number(f.dataset.faixa);
       f.style.transform = `translate3d(${d - (f.dataset.faixa === "1" ? f.scrollWidth * 0.3 : 0)}px,0,0)`;
-    });
-    linhas.forEach(l => {
-      const r = l.getBoundingClientRect();
-      l.classList.toggle("aceso", r.top + r.height / 2 < h * 0.62);
     });
     let melhor = 0, distancia = Infinity;
     itens.forEach((it, i) => {
